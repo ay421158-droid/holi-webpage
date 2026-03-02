@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Holi Surprise</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+            45deg,
+            #ff4e50,
+            #fc913a,
+            #f9d423,
+            #1dd3b0,
+            #5f27cd
+        );
+        background-size: 400% 400%;
+        animation: bg 8s infinite alternate;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+    }
+
+    @keyframes bg {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 100% 50%; }
+    }
+
+    .card {
+        background: rgba(0, 0, 0, 0.55);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.6);
+        animation: pop 1.5s ease;
+        max-width: 650px;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-bottom: 15px;
+    }
+
+    #lyrics {
+        font-size: 1.4em;
+        min-height: 70px;
+        opacity: 0;
+        transition: opacity 2s ease;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 12px 28px;
+        font-size: 1em;
+        border: none;
+        border-radius: 30px;
+        background: #ffeb3b;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #ffc107;
+    }
+
+    .color {
+        position: absolute;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-50px); }
+        100% { transform: translateY(110vh); }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="balam_pichkari.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>🎨 Happy AND COLORFULL Holi!</h1>
+
+    <p id="lyrics"></p>
+
+    <button onclick="startMusic()">Click for Surprise 🎉</button>
+</div>
+
+<script>
+const holiLyrics = [
+    "Itna maza, kyun aa raha hai 🎶",
+    "                               ",
+    "Tune hawa mein bhaang milaya 🍃",
+    "                               ",
+    "                               ",
+    "                               ",
+    "Itna maza, kyun aa raha hai 🎶",
+    "                               ",
+    "Tune hawa mein bhaang milaya 🍃",
+    "                               ",
+    "Dugna nasha, kyun ho raha hai 💫",
+    "Aankhon se meetha tune khilaya 👀🍬",
+
+    "Ho teri malmal ki kurti gulabi ho gayi 🌸",
+    "Manchali chaal kaise nawaabi ho gayi, toh? 😌",
+
+    "Balam pichkari jo tune mujhe maari 🎨",
+    "Toh seedhi saadi chhori sharaabi ho gayi 🍷",
+    "Haan jeans pahen ke jo tune maara thumka 💃",
+    "Toh lattoo padosan ki bhabhi ho gayi 😍",
+
+    // (x2 repeated)
+    "Balam pichkari jo tune mujhe maari 🎨",
+    "Toh seedhi saadi chhori sharaabi ho gayi 🍷",
+    "Haan jeans pahen ke jo tune maara thumka 💃",
+    "Toh lattoo padosan ki bhabhi ho gayi 😍",
+
+    "Teri kalaai hai, haathon mein aayi hai 🤲",
+    "Maine maroda toh lagti malaai hai 🧈",
+
+    "Mehenga padega ye chaska malaai ka 💰",
+    "Upvaas karne mein ter"
+];
+
+let index = 0;
+let lyricIntervalStarted = false;
+
+function startMusic() {
+    const music = document.getElementById("bgMusic");
+    const text = document.getElementById("lyrics");
+
+    music.play();
+
+    // Prevent restarting
+    if (lyricIntervalStarted) return;
+    lyricIntervalStarted = true;
+
+    // ⏳ WAIT 5 SECONDS BEFORE SHOWING LYRICS
+    setTimeout(() => {
+        text.style.opacity = 1;
+
+        setInterval(() => {
+            text.style.opacity = 0;
+            setTimeout(() => {
+                text.innerText = holiLyrics[index];
+                index = (index + 1) % holiLyrics.length;
+                text.style.opacity = 1;
+            }, 500);
+        }, 2500);
+
+    }, 6000); // 👈 change this value (milliseconds)
+}
+
+/* Color splash animation */
+setInterval(() => {
+    const dot = document.createElement("div");
+    dot.className = "color";
+    dot.style.left = Math.random() * 100 + "vw";
+    dot.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+    document.body.appendChild(dot);
+
+    setTimeout(() => dot.remove(), 4000);
+}, 180);
+</script>
+
+</body>
+</html>
